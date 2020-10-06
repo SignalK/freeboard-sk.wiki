@@ -93,3 +93,34 @@ COPY . /app/
 
 CMD ["npm", "start"]
 ```
+
+### Using docker-compose to for Both Development and server
+
+Using the follwoing file and running the command `docker-compose up` you can have all your docker containers started and ready to go.
+
+Example: docker-compose.yml
+```
+version: '3.7'
+services:
+  signalk_server:
+    image: signalk/signalk-server
+    container_name: signalk_server
+    # build:
+    #   context: ../signalk-server
+    ports:
+      - 3000:3000
+    init: true
+    entrypoint: bin/signalk-server
+    command: --sample-nmea0183-data
+  freeboard_sk:
+    build:
+      context: .
+    command: ng serve --host 0.0.0.0
+    ports:
+      - 4200:4200
+    depends_on:
+      - signalk_server
+    volumes:
+      - .:/app/
+      - /app/node_modules
+```
