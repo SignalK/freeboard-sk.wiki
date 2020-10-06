@@ -1,4 +1,4 @@
 ## Developing with Docker
 
-[Home](./home.md)
+[Home](https://github.com/SignalK/freeboard-sk/wiki)
  
