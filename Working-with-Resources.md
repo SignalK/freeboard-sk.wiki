@@ -124,7 +124,13 @@ __Example 2: Reference a defined style__ using `styleRef` in `properties`
          "width": 6,
          "stroke": "blue",
          "fill": "cyan"
-      }
+      },
+      "green_dashed_line": {
+         "stroke": "green",
+         "fill": "cyan",
+         "width": 3,
+         "lineDash": [5,5]
+     }
    },
    "values": { 
       "type": "FeatureCollection",
@@ -163,8 +169,22 @@ __Example 3: Use default style__
    }
 ```
 
+### STYLE Attributes:
 
- 
+The following Style attributes are supported and are applied as follows:
+```
+"<styleId>": {
+   "stroke": "green",
+   "fill": "cyan",
+   "width": 3, 
+   "lineDash": [5,5]
+}
+```
+
+- __stroke__: Describes the color of the pen used to draw the feature. For a line feature it would be the color of the line, for a point it would be the color of the bounding circle.
+- __fill__: Describes the color used to fill a point feature or an area.
+- __width__: For a line feature it represents the width of the line drawn. For a point feature it represents the radius of the circle drawn.
+- __lineDash__: (Line features only) Used to draw a dashed line, supply an array of numbers to describe the length of the dash and the space between dashes. `e.g. [5,5] = dash 5px long, space of 5px to the next dash`
 
 
 
