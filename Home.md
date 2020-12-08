@@ -2,6 +2,8 @@
 
 Find the answers to common issues here.
 
+### Topics
+
 1. Unable to save Routes and Waypoints
 1. Course data not being calculated
 1. Using Charts
@@ -23,6 +25,8 @@ __Note: More than one plugin may be configured to service the resources paths so
 
 ---
 
+[Back to Top](#Topics)
+
 ### Course data not being calculated.
 Course data is sourced from the `./navigation/courseGreatCircle/nextPoint` path. For these values to be present you will require both the:
 1. `freeboard-sk-helper` plugin 
@@ -32,6 +36,8 @@ With these plugins installed Freeboard-SK will be able to set the required paths
 
 ---
 
+[Back to Top](#Topics)
+
 ### Using Charts.
 
 Freeboard relies on the `@signalk/charts-plugin` to provide chart data at the `/signalk/v1/api/resources/charts` path.
@@ -40,6 +46,8 @@ Both locally hosted and online charts using map tiles format are available via t
 Freeboard does not provide the ability to "side load" charts locally from a device.
 
 ---
+
+[Back to Top](#Topics)
 
 ### Tracks.
 
