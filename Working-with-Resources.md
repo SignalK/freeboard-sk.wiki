@@ -1,5 +1,3 @@
-## Working with Resources
-
 [Home](https://github.com/SignalK/freeboard-sk/wiki)
 
  ---
