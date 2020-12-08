@@ -43,7 +43,130 @@ Track data operations can be found:
 
 ### Resource Sets
 
-_Under construction_
+Data from all other resource paths that you enable in Freeboard __Settings__ will be treated as __ResourceSets__.
+
+ResourceSets are a `non-standard` Signal K resource format that can be created to form collections of features that can be displayed in layers on the map. They are a JSON file with a specific structure which can be created using any text editor. 
+
+The JSON structure chosen:
+1. Aligns closely with the current Signal K resource specification
+1. Adopts the use of GeoJSON `FeatureCollection`.
+
+The ResourceSet file would be stored on the Signal K server in the folder used as the source for that path.
+
+The file name should be a valid `uuid` (e.g. `0d95e282-3e1f-4521-8c30-8288addbdb69`).
+
+A minimal file would consist of the following: 
+```
+{
+   "type": "ResourceSet",
+   "name": "My resource set name",
+   "description": "Description of my resource set",
+   "styles": { 
+      "default": {
+         "width": <number of pixels>,
+         "stroke": "<valid css color value>",
+         "fill": "<valid css color value>"
+      }
+   },
+   "values": { 
+      "type": "FeatureCollection",
+      "features": [ ..GeoJSON Features... ]
+   }
+}
+```
+
+- __type__: (mandatory) Must contain the text `ResourceSet` to identify the payload correctly to Freeboard.
+- __name__: (mandatory) Text containing the name of the ResourceSet (displayed when selecting which resources to display).
+- __description__: (optional) Text describing the content of the ResourceSet (displayed when selecting which resources to display).
+- __styles__: (mandatory) Object containing at minimum a _default_ style definition. User defined styles are placed in this section.
+- __values__: (mandatory) Object containing a valid GeoJSON FeatureCollection.
+
+### GeoJSON Features:
+
+All of the defined GeoJSON feature types are supported and are defined as per the GeoJSON specification within the `FeatureCollection`.
+
+To allow a feature to be displayed with a certain style ResourceSets allow styles to be assigned in three ways: 
+1. Explicitly define the style within the feature `properties`.
+2. Reference a style defined in the `styles` section.
+3. Do not define an explicit style or reference a style, to have the `default` style will be applied to the feature.
+
+__Example 1: Explicitly define a style__ using a `style` in `properties`
+```
+{
+   ...
+   "values": { 
+      "type": "FeatureCollection",
+      "features": [
+         {
+            "type": "Point",
+            "geometry": { ... },
+            "properties": {
+               "style": {
+                  "width": 10,
+                  "stroke": "red",
+                  "fill": "rgb(200,150,100)"
+               }
+            }
+         }
+      ]
+   }
+```
+
+__Example 2: Reference a defined style__ using `styleRef` in `properties`
+```
+{
+   ...
+   "styles": { 
+      "default": {
+         "width": 2,
+         "stroke": "black",
+         "fill": "yellow"
+      },
+      "mypointstyle": {
+         "width": 6,
+         "stroke": "blue",
+         "fill": "cyan"
+      }
+   },
+   "values": { 
+      "type": "FeatureCollection",
+      "features": [
+         {
+            "type": "Point",
+            "geometry": { ... },
+            "properties": {
+               "styleRef": "mypointstyle"
+            }
+         }
+      ]
+   }
+```
+
+__Example 3: Use default style__
+```
+{
+   ...
+   "styles": { 
+      "default": {
+         "width": 2,
+         "stroke": "black",
+         "fill": "yellow"
+      }
+   },
+   "values": { 
+      "type": "FeatureCollection",
+      "features": [
+         {
+            "type": "Point",
+            "geometry": { ... },
+            "properties": { }
+         }
+      ]
+   }
+```
+
+
+ 
 
 
 
