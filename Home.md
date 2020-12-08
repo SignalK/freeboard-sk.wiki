@@ -5,9 +5,10 @@ Find the answers to common issues here.
 ### Topics
 
 1. Unable to save Routes and Waypoints
-1. Course data not being calculated
 1. Using Charts
 1. [Displaying Tracks](#Tracks)
+1. [Working with Resources](https://github.com/SignalK/freeboard-sk/wiki/Working-with-Resources)
+1. Course data not being calculated
 1. [Developing with Docker](https://github.com/SignalK/freeboard-sk/wiki/Developing-with-Docker)
 
 ---
