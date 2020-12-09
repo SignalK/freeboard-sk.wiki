@@ -21,7 +21,7 @@ and `@signalk/charts-plugin` for:
 - Charts
 
 Freeboard (when used with `sk-resources-fs`) also provides some additional functionality for _non Signal K standard_ resource paths.
-This functionality falls into two main types:
+This functionality falls into the following resource types:
 1. __Tracks__
 1. __ResourceSets__
 
