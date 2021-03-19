@@ -7,10 +7,7 @@ Find the answers to common issues [here](#Topics).
 The goal is to create a _`pure Signal K`_ web based chartplotter (based on Openlayers) to showcase the use of the Signal K specification.
 
 Freeboard-SK is a `stateless` web application which can be used on a large variety of devices and displays. `Stateless` means that it:
-1. Sources all the data it uses from
-1. Stores it's configuration on 
-
-the Signal K server from which it is served making it `multi-station` and `multi-user` ready.
+sources all the data it uses from and stores it's configuration on the Signal K server from which it is served making it `multi-station` and `multi-user` ready.
 
 Freeboard-SK requires that the necessary Signal K paths are appropriately serviced by the target Signal K server. This will require that the appropriate `plug-ins` are installed. _See [README](https://github.com/SignalK/freeboard-sk/blob/master/README.md) or HELP  within the Freeboard-SK app for more._
 
@@ -19,6 +16,7 @@ Freeboard-SK requires that the necessary Signal K paths are appropriately servic
 ### Topics
 
 1. What [plug-ins](#Plug-ins) do I need?
+1. Why does the loading screen not disappear after an update?
 1. Why can't I save Routes and Waypoints?
 1. Why is Course data not being calculated?
 1. What [Charts](#Charts) can be displayed?
@@ -44,6 +42,18 @@ To ensure the most complete set of functionality the following plug-ins are requ
 ---
 
 [Back to Top](#Topics)
+
+
+### Why does the loading screen not disappear after an update?
+
+This situation occurs due to previous version Freeboard application files being stored in the browser cache and being used in conjuction with newer files.
+
+To resolve the situation you can tell the browser to not use the cahced version of files by holding down `shift` whilst refreshing or alternatively clear the browser cache from the browsers settings menu.
+
+---
+
+[Back to Top](#Topics)
+
 
 ### Why can't I save Routes and Waypoints?
 
