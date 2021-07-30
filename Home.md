@@ -20,6 +20,7 @@ Freeboard-SK requires that the necessary Signal K paths are appropriately servic
 1. Why can't I save Routes and Waypoints?
 1. Why is Course data not being calculated?
 1. What [Charts](#Charts) can be displayed?
+1. Why aren't apps in [Instruments](#Instruments) panel not working?
 1. Can I display recorded [Tracks](#Tracks)?
 1. Can I display my own resource types?  __Answer:__ _See [Working with Resources](https://github.com/SignalK/freeboard-sk/wiki/Working-with-Resources)_
 
@@ -99,6 +100,20 @@ _Freeboard does not provide the ability to "side load" charts locally from a dev
 ---
 
 [Back to Top](#Topics)
+
+
+### Instruments
+
+Why aren't apps in Instruments panel not working?
+
+The most likely cause of this is your Browser security / cookie settings.
+
+If you have blocked third party cookies in your browser settings, the apps hosted in the Instruments panel will not have access to broswer features _(e.g. localStorage)_ that they may need to operate.
+
+---
+
+[Back to Top](#Topics)
+
 
 ### Tracks.
 
