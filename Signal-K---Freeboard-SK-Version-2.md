@@ -1,4 +1,4 @@
-# Freeboard / Signal K Version 2
+# Signal K / Freeboard  Version 2
 
 This page contains guidance for using Freeboard-SK with Signal K version 2 beta.
 
