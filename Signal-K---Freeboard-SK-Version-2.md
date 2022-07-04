@@ -1,65 +1,71 @@
-# Signal K / Freeboard  Version 2
+# Freeboard-SK / Signal K Server v2
 
-This page contains guidance for using Freeboard-SK with Signal K version 2 beta.
+This page contains guidance for installing Freeboard-SK with Signal K server v2.
 
-Version 2 of Freeboard-SK is designed for use with Signal K server that implements the following version 2 features:
+**Note: Freeboard-SK v2 requires Signal K server v2!**
+
+Freeboard-SK v2 requires that the  Signal K server implements the following APIs:
 1. Reources API
 1. Course API
 
-Version 2 of the Signal K specification contains some changes to the `resources` definitions as well as a new `navigation/course` path which replaces the `navigation/courseGreatCircle` and `navigation/courseRhimbline` paths.
-
-To see these API specifications click on the `OpenAPI` menu option the Signal K Server v2 administration screen.
+_To see these API specifications click on the `OpenAPI` menu option the Signal K Server v2 administration screen_.
 
 ## Pre-requisites
 
-- Signal K version 2 beta installation
-- If the `signalk-derived-data` plugin is installed disable any __course__ calculations from within the plugin configuration screen.
-- If `freeboard-sk-helper` plugin is installed disable or remove it.
-- If `sk-resources-fs` plugin is installed disable or remove it.
-- In the `Plugin Config` screen, ensure the __Resources Provider (built-in)__ plugin is enabled, the desired resource types are enabled and the desired path is defined.
+- Signal K server v2
+- Version 2 of the `freeboard-sk-helper` plugin installed
+- `Resources Provider (built-in)` plugin is enabled
+- `sk-resources-fs` plugin is disabled or removed
+
 
 ## Installation
 
-To install Freeboard-SK v2, from within a terminal the Signal K server:
+1. **Install `@signalk/freeboard-sk` v2.0.x from the AppStore.**
+
+If `@signalk/freeboard-sk` v2.0.x is not available from the AppStore a pre-release version can be installed using the terminal by entering the following commands:
 ```
 cd ~/.signalk
 npm i @signalk/freeboard-sk@beta
 ```
+2. **Install `freeboard-sk-helper` v2.0.x from the AppStore.**
 
-For course calculations to be available the `course-data` plugin is required to be installed.
+If `freeboard-sk-helper` v2.0.x is not available from the AppStore a pre-release version can be installed using the terminal by entering the following commands:
 ```
+cd ~/.signalk
+npm i freeboard-sk-helper@beta
+```
+
+3. **Install `@signalk/course-provider` from the AppStore.**
+
+If `@signalk/course-provider`is not available from the AppStore a pre-release version can be installed using the terminal by entering the following commands:
+```
+cd ~/.signalk
 npm i @signalk/course-provider@beta
 ```
 
-For alarms and experimental PyPilot support to be available an updated `freeboard-sk-helper` plugin is required to be installed.
-```
-npm i freeboard-sk-helper@beta
-```
+4. **Restart the Signal K server.**
+
+## Configuration
+
+Once installation is complete and the server has been restarted, the following configuration is required:
+
+1. **Configure the `Resources Provider (built-in)` plugin.**
+
+- To continue using existing resource data, a copy of the configuration used by the `sk-resources-fs` plugin can be used.
+
+2. **Disable the following Course Data calculations in `signalk-derived-data` plugin configuration.**
+
+- `Course DTG, XTE, BRG, etc `
+- `Velocity Made Good towards next waypoint`
+
 
 ## FAQ
 
 ### Charts
 
-The current `charts` plugin can be continued to be used.
+The current `@signalk/charts-plugin` can be continued to be used but ensure **Chart API Version** is set to **1** in Freeboard-SK settings (under Resources).
 
 
-### PyPilot integration
 
-PyPilot integration is provided by the `freeboard-sk-helper` plugin.
-
-___Pre-requisites:___
-- __Experiments__ are enabled in the Freeboard-SK settings screen.
-- `pypilot_web` is running on the PyPilot device
-- The details of the PyPilot host are entered into the `freeboard-sk-helper` plugin settings.
-- `course-data` plugin is installed and `Emit heading delta` is checked in plugin settings.
-
-___Operation:___
-
-When a destination is active in Freeboard-SK _(Active Route, Go to Waypoint, etc.)_ the course data is populated including the autopilot heading data. This emitted delta messages are used by PyPilot to set / steer the desired course.
-
-By clicking on the course settings button you can display / set the __Auto-Pilot__ options.
-
-- __Mode:__ displays the current PyPilot mode. This can be changed by selecting a new value from the drop-down list.
-- __Auto-Pilot:__ operate the toggle to enable / disable the auto-pilot.
 
 
