@@ -84,10 +84,10 @@ A minimal file would consist of the following:
 
 All of the defined GeoJSON feature types are supported and are defined as per the GeoJSON specification within the `FeatureCollection`.
 
-To allow a feature to be displayed with a certain style ResourceSets allow styles to be assigned in three ways: 
+To enable a feature to be displayed with a particular style, assign a style in one of the following ways: 
 1. Explicitly define the style within the feature `properties`.
 2. Reference a style defined in the `styles` section.
-3. Do not define an explicit style or reference a style, to have the `default` style will be applied to the feature.
+3. Do not define an explicit style or reference a style to have the `default` style applied to the feature.
 
 __Example 1: Explicitly define a style__ using a `style` in `properties`
 ```
