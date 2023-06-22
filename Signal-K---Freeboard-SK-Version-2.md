@@ -1,4 +1,4 @@
-# Freeboard-SK / Signal K Server v2 (Beta)
+# Freeboard-SK / Signal K Server v2
 
 This page contains guidance for installing Freeboard-SK with Signal K server v2.
 
