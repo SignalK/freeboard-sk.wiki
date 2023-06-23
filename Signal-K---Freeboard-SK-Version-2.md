@@ -27,11 +27,18 @@ _Example:_
             /waypoints
             /notes
             /regions
+            /fishingzones
 ```
 
-Once the files have been relocated you can disable / uninstall the `sk-resources-fs` plugin.
+Once the files have been relocated, from within the **Plugin Config** for `Resources Provider (built-in)` plugin, add any additional paths for `non-standard` resource types you have.
+_(i.e. `fishingzones` in the above example.)_
 
-Finally ensure the `Resources Provider (built-in)` plugin is enabled.
+Ensure the `Resources Provider (built-in)` plugin is enabled.
+
+Finally disable / uninstall the `sk-resources-fs` plugin.
+
+_Note: You may need to re-select the resources to display in Freeboard-SK._
+
 
 2. **Disable / Uninstall `freeboard-sk-helper` plugin**
 
