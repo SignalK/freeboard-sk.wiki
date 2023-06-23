@@ -1,54 +1,71 @@
 # Freeboard-SK / Signal K Server v2
 
-This page contains guidance for installing Freeboard-SK with Signal K server v2.
+This page contains guidance for configuring Freeboard-SK v2 after updating to **Signal K server v2**.
 
-**Note: Freeboard-SK v2 requires Signal K server v2!**
+**_Note: Freeboard-SK v1.x can be continued to be used on Signal K server v1.x!_**
 
-Freeboard-SK v2 requires that the  Signal K server implements the following APIs:
-1. Reources API
-1. Course API
+Freeboard-SK v2 makes use the new **Reources API** and **Course API** introduced by **Signal K server v2** and due to this some changes to your configuration will need to be made. _(See the new API specifications under `Documentation -> OpenAPI` in the Signal K Server v2 administration screen_.
 
-_To see these API specifications click on the `OpenAPI` menu option the Signal K Server v2 administration screen_.
+## Configuration changes required.
 
-## Pre-requisites
+1. **Routes and Waypoints (Resources).**
 
-- Signal K server v2
-- `Resources Provider (built-in)` plugin is enabled (will be installed with `signalk-server v2`)
-- `sk-resources-fs` plugin is disabled or removed
-- `freeboard-sk-helper` is disabled or removed (Note: Freeboard-SK v2 now includes a plugin for helper functions)
-- `@signalk/course-provider` plugin is installed (populates Course API `calcValues` to display XTE, DTG, TTG, etc. for active destination)
+The Signal K server now has a built-in resource provider and no longer requires the the installation of the `sk-resources-fs` plugin.
 
+To continue using existing your exisiting resource data, you will need to copy / move your resource files to the following path:
+`$HOME/.signalk/plugin-config-data/resources-provider/resources`.
 
-## Installation
-
-1. **Install `@signalk/freeboard-sk v2.0.0-beta` from npmjs** by starting a terminal session and entering the following commands:
+_Example:_
 ```
-cd ~/.signalk
-npm i @signalk/freeboard-sk@beta
+/home
+  /pi
+    /.signalk
+      /plugin-config-data
+        /resources-provider
+          /resources
+            /routes
+            /waypoints
+            /notes
+            /regions
 ```
-2. **Install `@signalk/course-provider` from the AppStore.**
 
-3. **Restart the Signal K server.**
+Once the files have been relocated you can disable / uninstall the `sk-resources-fs` plugin.
 
-## Configuration
+Finally ensure the `Resources Provider (built-in)` plugin is enabled.
 
-Once installation is complete and the server has been restarted, the following configuration is required:
+2. **Disable / Uninstall `freeboard-sk-helper` plugin**
 
-1. **Configure the `Resources Provider (built-in)` plugin.**
+This plugin is no longer required.
 
-- To continue using existing resource data, enter the same path to your resource files set in the `sk-resources-fs` plugin and check the resourcetypes to enable.
+_Note: Helper plugin features are available under `Freeboard-SK` in the **Plugin Config** screen._
 
-2. **Disable the following Course Data calculations in `signalk-derived-data` plugin configuration.**
 
-- `Course DTG, XTE, BRG, etc `
+3. **Update Course Data calculation settings.**
+
+Signal K Server now includes a `Course Data Provider` plugin which uses the destination data set by the **Course API** to calculate both GreatCircle and Rhumbline values for DTG, XTE, BRG VMG, etc.
+
+If you are using the `signalk-derived-data` plugin and have configured it to calculate these course values, you will need to update your configuration to stop the `signalk-derived-data` plugin from doing the calculations.**
+
+- `Course DTG, XTE, BRG, TTG, etc `
 - `Velocity Made Good towards next waypoint`
 
+Finally ensure the `Course Data Provider` plugin is enabled.
+
+---
 
 ## FAQ
 
-### Charts
+### Why doesn't Freeboard-SK show my Routes and Waypoints after upgrading to v2?
 
-The current `@signalk/charts-plugin` can continue to be used but ensure **Chart API Version** is set to **1** in Freeboard-SK settings (under Resources).
+Because Freeboard-SK uses the new **Resources API** under `/signalk/api/v2/resources`, you cannot continue to use `sk-resources-fs` plugin. 
+
+To update your configuration see 1. **Routes and Waypoints (Resources).** above.
+
+### Why doesn't Freeboard-SK show my calculated course data after upgrading to v2?
+
+Because Freeboard-SK uses the new **Course API** under `/signalk/api/v2/vessels/self/navigation/course`, you need to ensure that the `Course Data Provider` plugin is enabled. 
+
+See 3. **Update Course Data calculation settings.** above.
 
 
 
