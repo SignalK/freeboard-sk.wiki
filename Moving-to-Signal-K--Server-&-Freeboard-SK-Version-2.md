@@ -1,4 +1,4 @@
-# Freeboard-SK / Signal K Server v2
+# Moving to Signal K  Server & Freeboard SK Version 2
 
 This page contains guidance for configuring Freeboard-SK v2 after updating to **Signal K server v2**.
 
