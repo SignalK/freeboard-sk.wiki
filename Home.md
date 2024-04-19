@@ -31,12 +31,9 @@ Freeboard-SK requires that the necessary Signal K paths are appropriately servic
 ### Plug-ins
 
 To ensure the most complete set of functionality the following plug-ins are required and configured:
-1. __freeeboard-sk-helper__: (Provider for `./self/navigation/courseGreatCircle` paths.) Allows a destination to be set which enables course data to be calculated.
-1. __sk-resources-fs__:  (Provider for `./resources/` paths: Routes, Waypoints, Notes & Regions.) Required to create and display resources.
-1. __@signalk/charts-plugin__: (Provider  for `./resources/charts`.) Required to display charts other than OpenStreetMap and OpenSeaMap.
+1. __@signalk/charts-plugin__: (Provider  for `../resources/charts`.) Required to display charts other than OpenStreetMap and OpenSeaMap.
 1. __signalk-anchoralarm-plugin__: (Provider for anchor position and radius values and  anchor notifications.) Required to set anchor alarm.
 1. __signalk-simple-notifications__: (Provider of notifications.) This plug-in can be used to generate notifications for DEPTH alarms.
-1. __signalk-derived-data__: (Course calculations.) This plug-in can be configured to calculate CPA and course data values which are displayed in Freeboard-SK.
 1. __signalk-buddylist-plugin__: (Provider of notifications.) When configured `buddies` vessels will display with a different color to identify them from other vessels and notifications are displayed when these vessels are approaching or leaving.
 1. __signalk-to-influxdb__: (Vessel Track and History data provider.) Required to perform `History Playback` and display vessel trail stored on the server.
 
@@ -58,29 +55,17 @@ To resolve the situation you can tell the browser to not use the cahced version 
 
 ### Why can't I save Routes and Waypoints?
 
-To be able to save resources such as Routes and Waypoints the Signal K server will need to support the `./signalk/v1/api/resources` paths for each resource type.
-
-For Signal K node server this requires a plugin such as `sk-resources-fs`:
-
-1. Install `sk-resources-fs` plugin.
-1. Using `Server / Plugin Config` enable the required resource paths.
-1. Restart the server.
-
-__Note: More than one plugin may be configured to service the resources paths so ensure ONLY ONE plugin is configured to service resource paths!__ _(e.g. the `@signalk/simple-gpx` plugin will conflict with routes and waypoints provision)_
+Ensure the **Resources Provider** plugin is enabled on the server and that each desired resource type is checked.
 
 ---
 
 [Back to Top](#Topics)
 
-### Why is Course data not being calculated?
+### Why is course data not being calculated?
 
 Freeboard does not calculate course data but instead relies on course data to be present on the Signal K server.
 
-Course data on the server is calculated by using the `signalk-derived-data` plug-in. Make sure the course calculations are enabled.
-
-To trigger the course data calculations the `./navigation/courseGreatCircle/nextPoint` path needs to contain the appropriate values. 
-
-Install the `freeboard-sk-helper` plug-in to enable Freeboard-SK to set the required path values and trigger the calculations making the data available for display.
+Ensure the **Course Data Provider** plugin is enabled on the server to populate the relevant Signal K paths.
 
 ---
 
@@ -88,14 +73,18 @@ Install the `freeboard-sk-helper` plug-in to enable Freeboard-SK to set the requ
 
 ### Charts
 
-Freeboard-SK relies on `@signalk/charts-plugin` to provide chart meta-data at the `/signalk/v1/api/resources/charts` path.
-Both locally hosted charts using mapbox tiles format and online charts can be referenced when configuring the plug-in.
+Freeboard-SK relies on the server providing chart meta-data via the `../api/resources/charts` path.
+Depending on the types of charts being used, install a suitable chart provider plugin on the Signal K server (e.g. `@signalk/charts-plugin`) to ensure chart meta-data is available.
 
 Chart types currently supported by Freeboard-SK are:
-1. MapBoxTiles
-1. WMS tile layers.
+1. Image tiles (XYZ)
+1. Vector Tiles (MVT / PBF)
+1. [S57 ENC's converted to vector tiles](https://www.npmjs.com/package/@signalk/freeboard-sk#S57-charts) (MVT / PBF)
+1. WMS (Web Map Server)
+1. WMTS (Web Map Tile Server)
+1. PMTiles (ProtoMap files - requires `signalk-pmtiles-plugin`) 
 
-_Freeboard does not provide the ability to "side load" charts locally from a device._
+_Note: Freeboard does not provide the ability to "side load" charts locally from a device._
 
 ---
 
@@ -119,13 +108,14 @@ If you have blocked third party cookies in your browser settings, the apps hoste
 
 Whilst not currently part of the Signal K specification Track data stored in GPX files can be imported and displayed using Freeboard-SK.
 
-To achieve this Freeboard-SK requires the `/signalk/v1/api/resources/tracks` path to be available on the Signal K server with support for HTTP `GET`, `PUT`, `POST` and `DELETE` operations.
+To achieve this Freeboard-SK requires the `../api/resources/tracks` path to be available on the Signal K server with support for HTTP `GET`, `PUT`, `POST` and `DELETE` operations.
 
-You can use the `sk-resources-fs` plug-in to provision the `/signalk/v1/api/resources/tracks` path by:
+You can configure the `Resource Provider` plug-in to provision the `../api/resources/tracks` path by:
 1. Go to the `Server / Plugin Config` menu
-1. Expand the `Resources (sk-resources-fs)` section
-1. In `Other Resources` add a `tracks` entry. 
-1. Click __Submit__ and then make sure to _restart_ the Signal K server to ensure the paths are served.
+1. Expand the `Resource Provider (built-in)` section
+1. In `Resources (Custom)` add a new _Resource Type_
+1. Enter `tracks` into the text box. 
+1. Click __Submit__.
 
 Now in Freeboard: 
 1. Open __Settings__ and go to the `Resources: Paths` section.
