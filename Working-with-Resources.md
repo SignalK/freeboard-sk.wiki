@@ -9,32 +9,31 @@ Freeboard-SK supports all of the resource types defined in the Signal K specific
 - Notes
 - Regions
 
-To display, create, update & delete resources Freeboard-SK requires that the Signal K server is able to service the relevant `/signalk/v1/api/resources/<resource type>` path using HTTP GET, PUT, POST and DELETE operations.
+To display, create, update & delete resources Freeboard-SK requires that the Signal K server is able to service the relevant `../api/resources/<resource type>` path using HTTP GET, PUT, POST and DELETE operations.
 
-For the nodejs version of Signal K server this requires:
-1. The `sk-resource-fs` plug-in for:
+Signal K server v2 has built-in support for:
 - Routes
 - Waypoints
 - Notes
 - Regions
 
-2. `@signalk/charts-plugin` for:
+A provider plugin _(e.g.`@signalk/charts-plugin`)_ is required for:
 - Charts
 
 Freeboard-SK also provides some support for _non Signal K standard_ resource paths, more specifically:
-1. __Tracks__: Geo-JSON `MultiLineString` feature data contained within a Signal K specification __aligned__ resource entry available at the `/signalk/v1/api/resources/tracks` endpoint. 
-1. __ResourceSets__: Geo-JSON `FeatureCollection` data contained within a Signal K specification __aligned__ resource entry available at a user defined endpoint under `/signalk/v1/api/resources/` e.g. `/signalk/v1/api/resources/fishing`.
+1. __Tracks__: Geo-JSON `MultiLineString` feature data contained within a Signal K specification __aligned__ resource entry available at the `../api/resources/tracks` endpoint. 
+1. __ResourceSets__: Geo-JSON `FeatureCollection` data contained within a Signal K specification __aligned__ resource entry available at a user defined endpoint under `../api/resources/` e.g. `../api/resources/fishing`.
 1. __Load Resource__: Allows the contents of a file to be uploaded to a `non-standard` resource path. _Note: file contents is not validated prior to being uploaded to the Signal K server!_
 
 To use this additional functionality you will need to:
-- Ensure that the `sk-resources-fs` plug-in has been configured to provide the necessary path(s) to host the resource data.
+- Ensure that the `Resource Provider` plug-in has been configured with the necessary Custom Resource types.
 - The required resource paths have been enabled (selected) in Freeboard-SK __Settings__.
 
 _Note: Freeboard-SK considers all enabled paths to contain `ResourceSets` except for the `tracks` path!_
 
 ### Tracks
 
-If the `/signalk/v1/api/resources/tracks` path is present and enabled, this will present options to import and display Track data. 
+If the `../api/resources/tracks` path is present and enabled, this will present options to import and display Track data. 
 
 Track data operations can be found:
 - In the __Layers__ list: a __Tracks__ entry is displayed as an available resource type. Available tracks can be selected for display or removed from the server.
