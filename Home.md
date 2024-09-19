@@ -23,7 +23,7 @@ Freeboard-SK requires that the necessary Signal K paths are appropriately servic
 1. Why aren't apps in [Instruments](#Instruments) panel not working?
 1. Can I display recorded [Tracks](#Tracks)?
 1. Can I display my own resource types?  __Answer:__ _See [Working with Resources](https://github.com/SignalK/freeboard-sk/wiki/Working-with-Resources)_
-
+1. How do I display [Resource Sets](#Resource-Sets)?
 1. Tips for [Developing with Docker](https://github.com/SignalK/freeboard-sk/wiki/Developing-with-Docker)
 
 ---
@@ -98,6 +98,30 @@ Why aren't apps in Instruments panel not working?
 The most likely cause of this is your Browser security / cookie settings.
 
 If you have blocked third party cookies in your browser settings, the apps hosted in the Instruments panel will not have access to broswer features _(e.g. localStorage)_ that they may need to operate.
+
+---
+
+[Back to Top](#Topics)
+
+
+### Resource-Sets
+
+To display resource sets on the map in Freeboard-SK you will need to:
+
+1. Place your resource set file in the correct location, this is the folder (with the same name you set up in the plugin configuration) located in the resource provider plugin's configuration i.e. ~/.signalk/plugin-config-data/resources-provider/resources/<my_res_set>
+e.g. If a resource type called islands is configured in the plugin config and then placed the resource set file in the folder ~/.signalk/plugin-config-data/resources-provider/resources/islands
+
+2. In Freeboard-SK, select your resource set for display by:
+
+- Clicking the resource layers button to display the menu and then select the resource type you configured (e.g. `islands`)
+- In the list of resource sets displayed, select the desired one
+- Once selected, the features will be displayed on the map. 
+
+![image](https://github.com/user-attachments/assets/9244ba6e-74e8-403b-9c04-0f68eb165f3f)
+![image](https://github.com/user-attachments/assets/94ae636f-56af-4eb8-aaf7-a460934482fc)
+![image](https://github.com/user-attachments/assets/96197416-55ad-4584-b7ba-fae63f08deb6)
+
+
 
 ---
 
