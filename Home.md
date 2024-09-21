@@ -18,6 +18,7 @@ Freeboard-SK requires that the necessary Signal K paths are appropriately servic
 1. What [plug-ins](#Plug-ins) do I need?
 1. Why does the loading screen not disappear after an update?
 1. Why can't I save Routes and Waypoints?
+1. [Logging-in](#Logging-In) (authenticating) to the Signal K server?
 1. Why is Course data not being calculated?
 1. What [Charts](#Charts) can be displayed?
 1. Why aren't apps in [Instruments](#Instruments) panel not working?
@@ -55,8 +56,36 @@ To resolve the situation you can tell the browser to not use the cahced version 
 
 ### Why can't I save Routes and Waypoints?
 
-Ensure the **Resources Provider** plugin is enabled on the server and that each desired resource type is checked.
+1. If security is enabled on the Signal K server ensure you are logged in _(see [Logging-In](#Logging-In))_.
 
+2. Ensure the **Resources Provider** plugin is enabled on the server and that each desired resource type is checked.
+
+
+---
+
+[Back to Top](#Topics)
+
+
+### Logging-In
+
+When security has been enabled on the Signal K server, any operation that writes information back to the server will require that the client is authenticated prior to the performing the operation.
+
+Freeboard-SK supports the the following methods for authenticating to the Signal K server:
+1. Logging-in via the Signal K server Admin UI
+2. Logging-in via the Freeboard-SK menu
+
+Use option 1 when using Freeboard-SK as the same user you use for the Server Admin UI.
+
+Use option 2 when:
+- Using Freeboard-SK on a different device _(from the Server Admin UI)_
+- To log-in as a different user to the one signed into the Admin UI.
+
+Once you use option 2, you will NOT be  able to use option 1 to log-in until you clear the `token` provided by the server.
+
+To do this in Freeboard-SK:
+1. Select **Settings** from the menu
+2. Scroll to the **Signal K** section
+3. Click the **Clear Auth Token** button _(key icon)_
 ---
 
 [Back to Top](#Topics)
