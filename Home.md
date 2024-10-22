@@ -102,16 +102,20 @@ Ensure the **Course Data Provider** plugin is enabled on the server to populate 
 
 ### Charts
 
-Freeboard-SK relies on the server providing chart meta-data via the `../api/resources/charts` path.
-Depending on the types of charts being used, install a suitable chart provider plugin on the Signal K server (e.g. `@signalk/charts-plugin`) to ensure chart meta-data is available.
+Freeboard-SK relies on the server providing chart meta-data via the `/signalk/v2/api/resources/charts` path.
+Depending on the types of charts to be used you will install a suitable chart provider plugin on the Signal K server (e.g. `@signalk/charts-plugin`) to ensure chart meta-data is available.
 
 Chart types currently supported by Freeboard-SK are:
 1. Image tiles (XYZ)
 1. Vector Tiles (MVT / PBF)
 1. [S57 ENC's converted to vector tiles](https://www.npmjs.com/package/@signalk/freeboard-sk#S57-charts) (MVT / PBF)
+1. TileJSON
+1. Mapbox Style
 1. WMS (Web Map Server)
 1. WMTS (Web Map Tile Server)
 1. PMTiles (ProtoMap files - requires `signalk-pmtiles-plugin`) 
+
+For defining chart sources from within the Freeboard-SK user interface see [Chart Sources](https://github.com/SignalK/freeboard-sk/wiki/Chart-Sources)
 
 _Note: Freeboard does not provide the ability to "side load" charts locally from a device._
 
