@@ -10,6 +10,7 @@ Note: To use this functionality, the `resources-provider` plugin installed with 
 ---
 The following types of chart sources are supported:
 - **WMTS** (Web Map Tile Server)
+- **WMS** (Web Map Server)
 - **JSON Sources** _(i.e. TileJSON, Mapbox Style)_
 
 ---
@@ -20,7 +21,8 @@ To add a chart source:
 - Click the _Resourcce Layers_ button  and select _Charts_ to display the Chart List.
 - Click the **+** button and choose the appropriate chart source type
 
-![image](https://github.com/user-attachments/assets/d86075ac-b68c-4666-b793-89eb73a976df)
+![image](https://github.com/user-attachments/assets/de673919-82ef-4a01-985a-f392b9498f59)
+
 
 ---
 
@@ -40,7 +42,7 @@ To use a Mapbox Style JSON file as a source:
 ![image](https://github.com/user-attachments/assets/44d62f1a-bba5-4fd7-9840-453f35722bdb)
 
 - Click **Save** to generate the chart metadata and save it to the Signal K server
-- Once saved new chart source will appear in the chart list.
+- Once saved, a new chart source will appear in the chart list.
 
 
 
@@ -60,7 +62,7 @@ To use a TileJSON file as a source:
 ![image](https://github.com/user-attachments/assets/08bfe954-3666-483c-be69-4ebb685c4657)
 
 - Click **Save** to generate the chart metadata and save it to the Signal K server
-- Once saved new chart source will appear in the chart list.
+- Once saved, a new chart source will appear in the chart list.
 
 
 ## WMTS
@@ -76,6 +78,19 @@ To use a WMTS map ource:
 
 - Select one or more layers using the checkbox beside each entry.
 - Click **Save** to generate metadata for each selected layer and save it to the Signal K server
-- Once saved new chart source will appear in the chart list for each layer that was selected.
+- Once saved, a new chart source will appear in the chart list for each layer that was selected.
 
+## WMS
 
+To use a WMS map ource:
+- Select _WMS_
+- The **Add WMS Source** screen is displayed
+- Enter the WMS host url  
+- Click **->** to retrieve the data
+- Once retrieved, a list of the available layers is displayed
+
+![image](https://github.com/user-attachments/assets/c7e74c46-3279-4c3d-b370-0dbb88daecdc)
+
+- Select one or more layers using the checkbox beside each entry.
+- Click **Save** to generate metadata for each selected layer and save it to the Signal K server
+- Once saved, a new chart source will appear in the chart list for each layer that was selected.
