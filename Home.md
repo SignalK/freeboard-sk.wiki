@@ -23,7 +23,8 @@ Freeboard-SK requires that the necessary Signal K paths are appropriately servic
 1. What [Charts](#Charts) can be displayed?
 1. Why aren't apps in [Instruments](#Instruments) panel not working?
 1. Can I display recorded [Tracks](#Tracks)?
-1. Can I display my own resource types?  __Answer:__ _See [Working with Resources](https://github.com/SignalK/freeboard-sk/wiki/Working-with-Resources)_
+1. Can I change how resources appear on the map? __Answer: Yes__ _See [Resource appearance and behaviour](https://github.com/SignalK/freeboard-sk/wiki/Resource-Appearance-and-Behaviour)_
+1. Can I display my own resource types?  __Answer: Yes__ _See [Working with Resources](https://github.com/SignalK/freeboard-sk/wiki/Working-with-Resources)_
 1. How do I display [Resource Sets](#Resource-Sets)?
 1. Tips for [Developing with Docker](https://github.com/SignalK/freeboard-sk/wiki/Developing-with-Docker)
 
