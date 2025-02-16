@@ -85,5 +85,5 @@ The following table details which resource types these attributes can be applied
 
 | Attribute | Routes | Waypoints | Notes | Regions |
 |---        |---     |---        |---    |---      |
-| **readOnly** | N | N | Y | N |
+| **readOnly** | N | N | Y | Y |
 | **skIcon** | N | N | Y | N |
