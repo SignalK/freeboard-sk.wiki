@@ -9,23 +9,14 @@ To Freeboard-SK supports a specific set of attributes (not defined defined in th
 
 Defining these property attributes will determine how the resources appear on the map.
 
-**Note:** Some attributes may only apply to specific resource types. See the [table](#supported-resources) below for details.
+Attributes may only apply to specific resource types. See the following table for details.
 
-_Example: Note resource that is displayed with `marina` icon on the map._
-```
-{
-   "name": "Note about a marina",
-   "description": "A marina",
-   "position":{
-      "latitude":-35.19212620685538,
-      "longitude":138.47524932755047
-   },
-   "properties": {
-      "skIcon": "marina"
-   }
-}
+| Attribute | Routes | Waypoints | Notes | Regions |
+|---        |---     |---        |---    |---      |
+| **[readOnly](#readOnly)** | Y | Y | Y | Y |
+| **[skIcon](#skIcon)** | N | N | Y | N |
 
-```
+
 
 ## Attributes
 
@@ -42,7 +33,7 @@ Signifies that the resource metatdata should not be able to be changed by the cl
    "readOnly": true
 }
 ```
-
+---
 
 ### skIcon
 
@@ -60,30 +51,36 @@ String value containing the identifier of the Signal K icon to display on the ma
 The value of this attribute ust be one of the following:
 
 | Identifier | Type | 
-|---         |---          |
-| `anchorage` | POI        |
-| `boatramp` |            |
-| `bridge` | POI           |
-| `business` | POI           |
-| `dam` | POI           |
-| `dock` |  CEVNI          |
-| `ferry` | POI           |
-| `hazard` |  POI          |
-| `inlet` |  POI          |
-| `lock` |   POI         |
-| `marina` | POI           |
-| `notice-to-mariners` | CEVNI           |
-| `radio-call-point` | CEVNI           |
-| `transhipment-dock` | CEVNI           |
-| `turning-basin` | CEVNI           |
+|---         |---   |
+| `anchorage` | POI |
+| `boatramp` | POI |
+| `bridge` | POI |
+| `business` | POI |
+| `dam` | POI |
+| `dock` |  CEVNI |
+| `ferry` | POI |
+| `hazard` |  POI |
+| `inlet` |  POI |
+| `lock` |   POI |
+| `marina` | POI  |
+| `notice-to-mariners` | CEVNI |
+| `radio-call-point` | CEVNI |
+| `transhipment-dock` | CEVNI |
+| `turning-basin` | CEVNI |
 
 
+_Example: Note resource that is displayed with `marina` icon on the map._
+```
+{
+   "name": "Note about a marina",
+   "description": "A marina",
+   "position":{
+      "latitude":-35.19212620685538,
+      "longitude":138.47524932755047
+   },
+   "properties": {
+      "skIcon": "marina"
+   }
+}
 
-## Supported Resources
-
-The following table details which resource types these attributes can be applied to.
-
-| Attribute | Routes | Waypoints | Notes | Regions |
-|---        |---     |---        |---    |---      |
-| **readOnly** | Y | Y | Y | Y |
-| **skIcon** | N | N | Y | N |
+```
