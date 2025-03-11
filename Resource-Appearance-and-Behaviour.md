@@ -14,9 +14,9 @@ Attributes may only apply to specific resource types. See the following table fo
 | Attribute | Routes | Waypoints | Notes | Regions |
 |---        |---     |---        |---    |---      |
 | **[readOnly](#readOnly)** | Y | Y | Y | Y |
-| **[skIcon](#skIcon)** | N | N | Y | N |
+| **[skIcon](#skIcon)** | N | N | Y | Y <sup>*1</sup> |
 
-
+_<sup>*1</sup> - Some skIcon values will affect Region style e.g. `notice-to-mariners`_
 
 ## Attributes
 
@@ -59,14 +59,18 @@ The value of this attribute ust be one of the following:
 | `dam` | POI |
 | `dock` |  CEVNI |
 | `ferry` | POI |
+| `fuel` | CEVNI |
 | `hazard` |  POI |
 | `inlet` |  POI |
 | `lock` |   POI |
 | `marina` | POI  |
+| `navigation-stucture` | CEVNI |
 | `notice-to-mariners` | CEVNI |
 | `radio-call-point` | CEVNI |
 | `transhipment-dock` | CEVNI |
+| `tunnel` | CEVNI |
 | `turning-basin` | CEVNI |
+| `waterway-guage` | CEVNI |
 
 
 _Example: Note resource that is displayed with `marina` icon on the map._
