@@ -1,6 +1,7 @@
 - [Overview](#overview)
 - [Attributes](#attributes)
 - [Supported Resources](#supported-resources)
+- [Waypoint Types](#waypoints)
 
 
 ## Overview
@@ -88,3 +89,34 @@ _Example: Note resource that is displayed with `marina` icon on the map._
 }
 
 ```
+
+---
+
+### Waypoints
+
+The waypoint type attribute is used to control the appearance of the waypoint on the screen.
+
+#### Definition
+`type: string`
+
+String value containing the identifier of the Signal K icon to display on the map for the waypoint.
+
+#### Usage
+```
+{
+   "type": "start-boat"
+}
+```
+The value of this attribute ust be one of the following:
+
+| Type | Description | 
+|---         |---   |
+| `empty string` or `undefined`| Default waypoint icon |
+| `waypoint` | Default waypoint icon |
+| `pseudoaton` | Pseudo AtoN entry |
+| `whale` | Whale sighting |
+| `pob` | Person overboard marker |
+| `start-boat` | Racing: start boat |
+| `start-pin` | Racing: start pin |
+
+
