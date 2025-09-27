@@ -15,7 +15,7 @@ Attributes may only apply to specific resource types. See the following table fo
 | Attribute | Routes | Waypoints | Notes | Regions |
 |---        |---     |---        |---    |---      |
 | **[readOnly](#readOnly)** | Y | Y | Y | Y |
-| **[skIcon](#skIcon)** | N | N | Y | Y <sup>*1</sup> |
+| **[skIcon](#skIcon)** | N | Y | Y | Y <sup>*1</sup> |
 
 _<sup>*1</sup> - Some skIcon values will affect Region style e.g. `notice-to-mariners`_
 
@@ -94,7 +94,7 @@ _Example: Note resource that is displayed with `marina` icon on the map._
 
 ### Waypoints
 
-The waypoint type attribute is used to control the appearance of the waypoint on the screen.
+The waypoint type attribute is used to control the appearance of the waypoint on the screen when an `skIcon` attribute is not present.
 
 #### Definition
 `type: string`
@@ -107,7 +107,7 @@ String value containing the identifier of the Signal K icon to display on the ma
    "type": "start-boat"
 }
 ```
-The value of this attribute ust be one of the following:
+The value of this attribute must be one of the following:
 
 | Type | Description | 
 |---         |---   |
@@ -119,4 +119,18 @@ The value of this attribute ust be one of the following:
 | `start-boat` | Racing: start boat |
 | `start-pin` | Racing: start pin |
 
+
+#### `skIcon` values by Waypoint `type` 
+
+
+| Identifier | Type | 
+|---         |---   |
+| `special` | pseudoaton |
+| `danger` | pseudoaton |
+| `north` | pseudoaton |
+| `south` | pseudoaton |
+| `east` | pseudoaton |
+| `west` | pseudoaton |
+| `port` | pseudoaton |
+| `starboard` | pseudoaton |
 
