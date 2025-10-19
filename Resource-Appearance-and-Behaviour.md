@@ -17,7 +17,7 @@ Attributes may only apply to specific resource types. See the following table fo
 | **[readOnly](#readOnly)** | Y | Y | Y | Y |
 | **[skIcon](#skIcon)** | N | Y | Y | Y <sup>*1</sup> |
 
-_<sup>*1</sup> - Some skIcon values will affect Region style e.g. `notice-to-mariners`_
+_<sup>*1</sup> - Some skIcon values will affect Region style e.g. `hazard`, `notice-to-mariners`_
 
 ## Attributes
 
