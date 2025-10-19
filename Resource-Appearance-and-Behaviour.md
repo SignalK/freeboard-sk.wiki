@@ -125,12 +125,12 @@ The value of this attribute must be one of the following:
 
 | Identifier | Type | 
 |---         |---   |
-| `special` | pseudoaton |
-| `danger` | pseudoaton |
-| `north` | pseudoaton |
-| `south` | pseudoaton |
-| `east` | pseudoaton |
-| `west` | pseudoaton |
-| `port` | pseudoaton |
-| `starboard` | pseudoaton |
+| `virtual-special` | pseudoaton |
+| `virtual-danger` | pseudoaton |
+| `virtual-north` | pseudoaton |
+| `virtual-south` | pseudoaton |
+| `virtual-east` | pseudoaton |
+| `virtual-west` | pseudoaton |
+| `virtual-port` | pseudoaton |
+| `virtual-starboard` | pseudoaton |
 
