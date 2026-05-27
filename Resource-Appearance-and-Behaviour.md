@@ -58,6 +58,7 @@ The value of this attribute ust be one of the following:
 | `bridge` | POI |
 | `business` | POI |
 | `dam` | POI |
+| `dive-site` | POI |
 | `dock` |  CEVNI |
 | `ferry` | POI |
 | `fuel` | CEVNI |
