@@ -1,7 +1,8 @@
 - [Overview](#overview)
 - [Attributes](#attributes)
 - [Supported Resources](#supported-resources)
-- [Waypoint Types](#waypoints)
+- [Waypoint Icons and Types](#waypoints)
+- [Note Icons](#notes)
 
 
 ## Overview
@@ -135,4 +136,25 @@ The value of this attribute must be one of the following:
 | `virtual-west` | pseudoaton |
 | `virtual-port` | pseudoaton |
 | `virtual-starboard` | pseudoaton |
+
+---
+
+### Notes
+
+A note's appearance on the screen is determined by the `skIcon` attribute in it's `properties`.
+
+The value should be the identifier of an icon listed in the [skIcon section](#skIcon) above.
+
+#### Usage
+```
+{
+   "properties": {
+      "skIcon": "marina"
+   }
+}
+```
+
+
+
+
 
